@@ -1,0 +1,74 @@
+@page
+@model SaiatanWeb.Pages.LoginModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Нэвтрэх";
+}
+
+<div class="login-wrap">
+  <div class="container" style="max-width:440px">
+    <div class="text-center">
+      <div class="login-logo">🎯 Саятан Тоглоом</div>
+      <div class="login-sub">Мэдлэгийн шалгуур тоглоом</div>
+    </div>
+
+    <div class="card">
+      @if (!string.IsNullOrEmpty(Model.ErrorMsg))
+      {
+        <div class="alert-danger">@Model.ErrorMsg</div>
+      }
+
+      @if (Model.IsRegister)
+      {
+        <!-- БҮРТГЭЛ -->
+        <form method="post" asp-page-handler="Register">
+          <div class="form-group">
+            <label class="form-label">Хэрэглэгчийн нэр</label>
+            <input class="form-control" name="username" placeholder="Нэрээ оруулна уу"
+                   value="@Model.Username" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">И-мэйл хаяг</label>
+            <input class="form-control" name="email" type="email"
+                   placeholder="example@mail.com" value="@Model.Email" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Нууц үг</label>
+            <input class="form-control" name="password" type="password"
+                   placeholder="Хамгийн багадаа 6 тэмдэгт" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Бүртгүүлэх</button>
+          <div class="text-center mt-2">
+            <button type="button" class="mode-link"
+                    onclick="window.location='?register=false'">
+              Бүртгэлтэй юу? Нэвтрэх
+            </button>
+          </div>
+        </form>
+      }
+      else
+      {
+        <!-- НЭВТРЭХ -->
+        <form method="post" asp-page-handler="Login">
+          <div class="form-group">
+            <label class="form-label">И-мэйл хаяг</label>
+            <input class="form-control" name="email" type="email"
+                   placeholder="example@mail.com" value="@Model.Email" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Нууц үг</label>
+            <input class="form-control" name="password" type="password"
+                   placeholder="Нууц үг" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Нэвтрэх</button>
+          <div class="text-center mt-2">
+            <button type="button" class="mode-link"
+                    onclick="window.location='?register=true'">
+              Шинэ бүртгэл үүсгэх
+            </button>
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+</div>

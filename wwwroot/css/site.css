@@ -1,0 +1,199 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Noto Sans', 'Noto Sans Mongolian', sans-serif;
+    background: #0a0a28;
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* ── Нийтлэг ─────────────────────────────── */
+.container { max-width: 700px; margin: 0 auto; padding: 1.5rem; }
+.text-center { text-align: center; }
+.text-gold   { color: #f0c040; }
+.text-gray   { color: #aab; }
+.text-green  { color: #4caf50; }
+.text-red    { color: #ef5350; }
+.mt-1 { margin-top: .5rem; }
+.mt-2 { margin-top: 1rem;  }
+.mt-3 { margin-top: 1.5rem;}
+
+/* ── Товч ───────────────────────────────── */
+.btn {
+    display: inline-block; width: 100%; padding: .85rem 1.5rem;
+    border: none; border-radius: 8px; font-size: 1rem; font-weight: 600;
+    cursor: pointer; text-align: center; text-decoration: none;
+    transition: filter .15s, transform .1s;
+}
+.btn:hover  { filter: brightness(1.15); }
+.btn:active { transform: scale(.97);    }
+.btn-primary { background: #1a6fd4; color: #fff; }
+.btn-secondary { background: #1e2a5e; color: #aab; border: 1px solid #2a3a7e; }
+.btn-danger  { background: #7b1c1c; color: #fff; }
+.btn-sm { width: auto; padding: .5rem 1.2rem; font-size: .9rem; }
+
+/* ── Форм ───────────────────────────────── */
+.card {
+    background: #141440; border: 1px solid #2a2a6a;
+    border-radius: 14px; padding: 2rem;
+}
+.form-group { margin-bottom: 1.2rem; }
+.form-label { display: block; color: #aab; font-size: .9rem; margin-bottom: .4rem; }
+.form-control {
+    width: 100%; padding: .7rem 1rem; background: #0d0d35;
+    border: 1px solid #2a2a6a; border-radius: 8px;
+    color: #fff; font-size: 1rem; font-family: inherit;
+    transition: border-color .2s;
+}
+.form-control:focus { outline: none; border-color: #1a6fd4; }
+.alert-danger {
+    background: #3b0f0f; border: 1px solid #7b1c1c;
+    color: #ff8080; border-radius: 8px; padding: .7rem 1rem;
+    margin-bottom: 1rem; font-size: .9rem;
+}
+
+/* ── Нэвтрэх хуудас ─────────────────────── */
+.login-wrap {
+    min-height: 100vh; display: flex;
+    align-items: center; justify-content: center;
+}
+.login-logo { font-size: 2rem; font-weight: 700; color: #f0c040; margin-bottom: .3rem; }
+.login-sub  { color: #778; margin-bottom: 1.8rem; }
+.mode-link  { color: #5090e0; cursor: pointer; background: none;
+              border: none; font-size: .9rem; text-decoration: underline; }
+
+/* ── Цэс хуудас ─────────────────────────── */
+.menu-wrap {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 1rem;
+}
+.menu-title   { font-size: 2.5rem; font-weight: 700; color: #f0c040; }
+.menu-welcome { color: #aab; margin-bottom: .5rem; }
+.menu-score   { font-size: 1.2rem; color: #fff; margin-bottom: 1.5rem; }
+.menu-btns    { display: flex; flex-direction: column; gap: .8rem; width: 300px; }
+
+/* ── Тоглоомын хуудас ───────────────────── */
+.game-header {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-bottom: 1rem;
+}
+.game-qnum   { color: #aab; font-size: .9rem; }
+.game-prize  { color: #f0c040; font-size: 1.1rem; font-weight: 700; }
+
+/* Таймер */
+.timer-wrap { text-align: center; margin-bottom: .6rem; }
+.timer-num  { font-size: 2rem; font-weight: 700; }
+.timer-bar  {
+    height: 8px; background: #1a1a50; border-radius: 4px;
+    overflow: hidden; margin-bottom: 1rem;
+}
+.timer-fill { height: 100%; border-radius: 4px; transition: width 1s linear; }
+.timer-green  { background: #4caf50; }
+.timer-yellow { background: #ffc107; }
+.timer-red    { background: #ef5350; }
+
+/* Асуулт хайрцаг */
+.question-box {
+    background: #0f1a50; border: 1px solid #2a3a90;
+    border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem;
+    font-size: 1.1rem; line-height: 1.6; min-height: 100px;
+}
+
+/* Хариулт товч */
+.answers { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-bottom: 1.5rem; }
+.answer-btn {
+    display: flex; align-items: center; gap: .8rem;
+    background: #0f2080; border: 1px solid #1a3aa0;
+    border-radius: 8px; padding: .8rem 1rem;
+    cursor: pointer; font-size: .95rem; color: #fff;
+    text-align: left; font-family: inherit;
+    transition: background .15s, border-color .15s;
+    width: 100%;
+}
+.answer-btn:hover:not(:disabled) { background: #1a3ab0; border-color: #2a5ad0; }
+.answer-btn:disabled { cursor: default; }
+.answer-letter { color: #f0c040; font-weight: 700; min-width: 20px; }
+.answer-btn.correct  { background: #1a5c1a; border-color: #2a8c2a; }
+.answer-btn.wrong    { background: #5c1a1a; border-color: #8c2a2a; }
+.answer-btn.selected { background: #1a3a8c; border-color: #4a6ad0; }
+
+/* Мөнгөний шат */
+.prize-ladder {
+    background: #0d0d30; border: 1px solid #1a1a50;
+    border-radius: 10px; padding: .8rem; max-height: 420px;
+    overflow-y: auto;
+}
+.prize-row {
+    display: flex; justify-content: space-between;
+    align-items: center; padding: .35rem .5rem;
+    border-radius: 6px; font-size: .85rem; color: #778;
+}
+.prize-row.current { background: #f0c04022; color: #f0c040; font-weight: 700; }
+.prize-row.passed  { color: #4caf50; }
+.prize-row.safe    { color: #ffc107; }
+
+/* Тоглоомын layout */
+.game-layout { display: grid; grid-template-columns: 1fr 200px; gap: 1.5rem; }
+@media (max-width: 600px) {
+    .game-layout { grid-template-columns: 1fr; }
+    .prize-ladder { display: none; }
+    .answers { grid-template-columns: 1fr; }
+}
+
+/* Статус мэдэгдэл */
+.status-msg {
+    text-align: center; padding: .8rem; border-radius: 8px;
+    font-weight: 600; font-size: 1rem; margin-bottom: 1rem;
+}
+.status-correct { background: #1a5c1a22; color: #4caf50; border: 1px solid #2a8c2a44; }
+.status-wrong   { background: #5c1a1a22; color: #ef5350; border: 1px solid #8c2a2a44; }
+.status-timeout { background: #5c3a0022; color: #ffc107; border: 1px solid #8c6a0044; }
+
+/* ── Үр дүн ─────────────────────────────── */
+.result-wrap {
+    min-height: 100vh; display: flex;
+    align-items: center; justify-content: center;
+}
+.result-icon  { font-size: 3rem; margin-bottom: .5rem; }
+.result-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 1rem; }
+.result-score { font-size: 2.5rem; font-weight: 700; color: #f0c040; margin: .5rem 0; }
+.result-best  { color: #aab; font-size: .9rem; margin-bottom: 1.5rem; }
+.result-btns  { display: flex; gap: .8rem; }
+
+/* ── Ранк ───────────────────────────────── */
+.lb-header {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-bottom: 1.2rem;
+}
+.lb-live { display: flex; align-items: center; gap: .4rem; color: #4caf50; font-size: .85rem; }
+.lb-dot  { width: 8px; height: 8px; border-radius: 50%; background: #4caf50;
+           animation: pulse 1.5s infinite; }
+@keyframes pulse {
+    0%,100% { opacity: 1; } 50% { opacity: .3; }
+}
+.lb-table { width: 100%; border-collapse: collapse; }
+.lb-table th { color: #778; font-size: .85rem; font-weight: 400;
+               padding: .5rem; border-bottom: 1px solid #1a1a50; text-align: left; }
+.lb-table td { padding: .7rem .5rem; border-bottom: 1px solid #12123a; font-size: .95rem; }
+.lb-table tr.me td { background: #0f2080; color: #f0c040; font-weight: 600; }
+.lb-table tr:hover td { background: #111135; }
+.medal-1 { color: #f0c040; }
+.medal-2 { color: #c0c0c0; }
+.medal-3 { color: #cd7f32; }
+.rank-num { font-weight: 600; }
+.score-cell { text-align: right; color: #5090e0; font-weight: 600; }
+.lb-table tr.me .score-cell { color: #f0c040; }
+
+/* ── Амжилтын мэдэгдэл ──────────────────────────────────── */
+.alert-success {
+    background: #0f3b1a; border: 1px solid #1a6b2a;
+    color: #4caf50; border-radius: 8px; padding: .7rem 1rem;
+    margin-bottom: 1rem; font-size: .9rem;
+}
+
+/* ── Код блок ───────────────────────────────────────────── */
+code {
+    background: #0d0d35; border: 1px solid #1a1a50;
+    border-radius: 4px; padding: .1rem .4rem;
+    font-size: .85em;
+}

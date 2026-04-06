@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+appsettings.Development.json
+
+# Firebase service account — ХЭЗЭЭ Ч git-д оруулж болохгүй!
+firebase-service-account.json

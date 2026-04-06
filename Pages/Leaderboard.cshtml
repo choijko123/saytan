@@ -1,0 +1,51 @@
+@page
+@model SaiatanWeb.Pages.LeaderboardModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Ранк";
+}
+
+<div class="container" style="padding-top:2rem">
+  <div class="lb-header">
+    <h2 class="text-gold">🏆 Шилдэг тоглогчид</h2>
+    <div class="lb-live">
+      <div class="lb-dot"></div> Шууд
+    </div>
+  </div>
+
+  <div class="card" style="padding:0; overflow:hidden">
+    <table class="lb-table">
+      <thead>
+        <tr>
+          <th style="width:50px">#</th>
+          <th>Тоглогч</th>
+          <th style="text-align:right">Оноо</th>
+        </tr>
+      </thead>
+      <tbody>
+        @foreach (var entry in Model.Entries)
+        {
+          bool isMe = entry.Uid == Model.CurrentUid;
+          <tr class="@(isMe ? "me" : "")">
+            <td class="rank-num @(entry.Rank == 1 ? "medal-1" : entry.Rank == 2 ? "medal-2" : entry.Rank == 3 ? "medal-3" : "")">
+              @(entry.Rank <= 3 ? (entry.Rank == 1 ? "🥇" : entry.Rank == 2 ? "🥈" : "🥉") : entry.Rank.ToString())
+            </td>
+            <td>@entry.Username @(isMe ? "(Та)" : "")</td>
+            <td class="score-cell">@PrizeLevels.Format(entry.Score)</td>
+          </tr>
+        }
+        @if (!Model.Entries.Any())
+        {
+          <tr><td colspan="3" class="text-center text-gray" style="padding:2rem">
+            Одоохондоо тоглогч байхгүй байна...
+          </td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div style="display:flex; gap:.8rem; margin-top:1.2rem">
+    <a class="btn btn-primary btn-sm" href="/Game">🎮 Тоглоом эхлэх</a>
+    <a class="btn btn-secondary btn-sm" href="/Menu">← Цэс</a>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+@page
+@model SaiatanWeb.Pages.MenuModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Цэс";
+}
+
+<div class="menu-wrap">
+  <div class="menu-title">🎯 Саятан Тоглоом</div>
+  <div class="menu-welcome">Тавтай морил, @Model.Username!</div>
+  <div class="menu-score">Хамгийн өндөр оноо: <span class="text-gold">@Model.BestScoreFormatted</span></div>
+  <div class="menu-btns">
+    <a class="btn btn-primary" href="/Game">🎮 Тоглоом эхлэх</a>
+    <a class="btn btn-secondary" href="/Leaderboard">🏆 Ранк харах</a>
+    @if (Model.IsAdmin)
+    {
+      <a class="btn btn-secondary" href="/Admin" style="border-color:#f0c04055; color:#f0c040">
+        ⚙️ Асуулт удирдах
+      </a>
+    }
+    <form method="post" asp-page-handler="Logout">
+      <button type="submit" class="btn btn-danger" style="margin-top:.3rem">Гарах</button>
+    </form>
+  </div>
+</div>

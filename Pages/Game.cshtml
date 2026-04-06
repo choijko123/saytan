@@ -1,0 +1,124 @@
+@page
+@model SaiatanWeb.Pages.GameModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Тоглоом";
+    ViewData["Revealed"] = Model.State.Revealed.ToString().ToLower();
+    var q       = Model.CurrentQuestion;
+    var state   = Model.State;
+    var letters = new[] { "А", "Б", "В", "Г" };
+    var timeLeft = Model.TimeLeft;
+    var total    = 30;
+    var pct      = (double)timeLeft / total * 100;
+    var timerClass     = pct > 50 ? "timer-green"  : pct > 25 ? "timer-yellow" : "timer-red";
+    var timerTextClass = pct > 50 ? "text-green"   : pct > 25 ? "text-gold"    : "text-red";
+}
+
+<div class="container" style="padding-top:1.5rem" data-revealed="@Model.State.Revealed.ToString().ToLower()">
+
+  <div class="game-layout">
+    <!-- ── Үндсэн хэсэг ─────────────────── -->
+    <div>
+      <div class="game-header">
+        <span class="game-qnum">Асуулт @(state.CurrentIndex + 1) / 15</span>
+        <span class="game-prize">@PrizeLevels.Format(PrizeLevels.Get(state.CurrentIndex))</span>
+      </div>
+
+      <!-- Таймер -->
+      <div class="timer-wrap">
+        <div class="timer-num @timerTextClass"
+             id="timer-num"
+             data-total="@total"
+             data-current="@timeLeft">@timeLeft</div>
+      </div>
+      <div class="timer-bar">
+        <div class="timer-fill @timerClass"
+             id="timer-fill"
+             style="width:@pct.ToString("F0")%"></div>
+      </div>
+
+      <!-- Асуулт -->
+      <div class="question-box">@q!.Text</div>
+
+      <!-- Статус мэдэгдэл -->
+      @if (state.Revealed && state.SelectedAnswer.HasValue)
+      {
+        bool correct = state.SelectedAnswer.Value == q.Correct;
+        <div class="status-msg @(correct ? "status-correct" : "status-wrong")">
+          @(correct
+            ? $"✅ Зөв! +{PrizeLevels.Format(PrizeLevels.Get(state.CurrentIndex))}"
+            : $"❌ Буруу! Зөв хариулт: {letters[q.Correct]}")
+        </div>
+      }
+      else if (state.Revealed)
+      {
+        <div class="status-msg status-timeout">⏱ Хугацаа дууслаа!</div>
+      }
+
+      <!-- Хариулт товчнууд -->
+      <div class="answers">
+        @for (int i = 0; i < q.Answers.Count; i++)
+        {
+          var idx      = i;
+          var btnClass = "";
+          if (state.Revealed) {
+            if (idx == q.Correct)                 btnClass = "correct";
+            else if (idx == state.SelectedAnswer) btnClass = "wrong";
+          } else if (idx == state.SelectedAnswer) {
+            btnClass = "selected";
+          }
+          <form method="post" asp-page-handler="Answer">
+            <input type="hidden" name="answerIndex" value="@i" />
+            <button type="submit"
+                    class="answer-btn @btnClass"
+                    @(state.Revealed ? "disabled" : "")>
+              <span class="answer-letter">@letters[i]</span>
+              @q.Answers[i]
+            </button>
+          </form>
+        }
+      </div>
+
+      <!-- Дараагийн асуулт / Дуусгах товч -->
+      @if (state.Revealed)
+      {
+        if (state.SelectedAnswer.HasValue && state.SelectedAnswer.Value == q.Correct)
+        {
+          <form method="post" asp-page-handler="Next">
+            <button type="submit" class="btn btn-primary mt-2">
+              @(state.CurrentIndex >= 14 ? "🏆 Дуусгах" : "Дараагийн асуулт →")
+            </button>
+          </form>
+        }
+        else
+        {
+          <form method="post" asp-page-handler="EndGame">
+            <button type="submit" class="btn btn-danger mt-2">Үр дүн харах</button>
+          </form>
+        }
+      }
+
+      <!-- Хугацаа дуусмагц дуусгах нуугдмал форм -->
+      <form method="post" asp-page-handler="Timeout" id="timeout-form" style="display:none">
+      </form>
+    </div>
+
+    <!-- ── Мөнгөний шат ──────────────────── -->
+    <div>
+      <div class="prize-ladder">
+        @for (int i = 14; i >= 0; i--)
+        {
+          var rowClass = "";
+          if (i == state.CurrentIndex)     rowClass = "current";
+          else if (i < state.CurrentIndex) rowClass = "passed";
+          else if (i == 4 || i == 9)      rowClass = "safe";
+
+          <div class="prize-row @rowClass">
+            <span>@(i+1)</span>
+            <span>@PrizeLevels.Format(PrizeLevels.Get(i))</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
