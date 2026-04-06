@@ -8,26 +8,38 @@ var builder = WebApplication.CreateBuilder(args);
 
 // ── Firebase Credential ───────────────────────────────────────
 GoogleCredential credential;
+
+// Env variable-аас унших оролдлого
 var credJson = Environment.GetEnvironmentVariable("FIREBASE_CREDENTIALS_JSON");
+
+Console.WriteLine($"[DEBUG] FIREBASE_CREDENTIALS_JSON урт: {credJson?.Length ?? 0}");
+Console.WriteLine($"[DEBUG] FIREBASE_PROJECT_ID: {Environment.GetEnvironmentVariable("FIREBASE_PROJECT_ID")}");
 
 if (!string.IsNullOrWhiteSpace(credJson))
 {
-    // Railway: env variable-аас унших
-    credJson = credJson.Trim();
-    var bytes  = Encoding.UTF8.GetBytes(credJson);
-    var stream = new MemoryStream(bytes);
-    credential = GoogleCredential.FromStream(stream);
-    Console.WriteLine("✅ Firebase credential: env variable-аас уншлаа.");
+    try
+    {
+        var stream = new MemoryStream(Encoding.UTF8.GetBytes(credJson.Trim()));
+        credential = GoogleCredential.FromStream(stream);
+        Console.WriteLine("✅ Env variable-аас credential уншлаа.");
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"❌ Env variable-аас унших үед алдаа: {ex.Message}");
+        throw;
+    }
 }
 else
 {
-    // Локал: файлаас унших
+    // Локал хөгжүүлэлт — файлаас унших
     var filePath = Path.Combine(
         builder.Environment.ContentRootPath,
         "firebase-service-account.json"
     );
+    Console.WriteLine($"[DEBUG] Файл хайж байна: {filePath}");
+    Console.WriteLine($"[DEBUG] Файл байна уу: {File.Exists(filePath)}");
     credential = GoogleCredential.FromFile(filePath);
-    Console.WriteLine("✅ Firebase credential: файлаас уншлаа.");
+    Console.WriteLine("✅ Файлаас credential уншлаа.");
 }
 
 // ── Firebase ProjectId ────────────────────────────────────────
@@ -35,6 +47,8 @@ var projectId =
     Environment.GetEnvironmentVariable("FIREBASE_PROJECT_ID")
     ?? builder.Configuration["Firebase:ProjectId"]
     ?? throw new Exception("FIREBASE_PROJECT_ID тохируулаагүй байна!");
+
+Console.WriteLine($"✅ ProjectId: {projectId}");
 
 // ── Firebase Admin SDK ────────────────────────────────────────
 if (FirebaseApp.DefaultInstance == null)
