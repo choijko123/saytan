@@ -6,43 +6,34 @@ using SaiatanWeb.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Railway PORT-г ашиглах
+var port = Environment.GetEnvironmentVariable("PORT") ?? "8080";
+builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+
+Console.WriteLine($"[INFO] PORT: {port}");
+
 // ── Firebase Credential ───────────────────────────────────────
 GoogleCredential credential;
-
-// Env variable-аас унших оролдлого
 var credJson = Environment.GetEnvironmentVariable("FIREBASE_CREDENTIALS_JSON");
 
 Console.WriteLine($"[DEBUG] FIREBASE_CREDENTIALS_JSON урт: {credJson?.Length ?? 0}");
-Console.WriteLine($"[DEBUG] FIREBASE_PROJECT_ID: {Environment.GetEnvironmentVariable("FIREBASE_PROJECT_ID")}");
 
 if (!string.IsNullOrWhiteSpace(credJson))
 {
-    try
-    {
-        var stream = new MemoryStream(Encoding.UTF8.GetBytes(credJson.Trim()));
-        credential = GoogleCredential.FromStream(stream);
-        Console.WriteLine("✅ Env variable-аас credential уншлаа.");
-    }
-    catch (Exception ex)
-    {
-        Console.WriteLine($"❌ Env variable-аас унших үед алдаа: {ex.Message}");
-        throw;
-    }
+    var stream = new MemoryStream(Encoding.UTF8.GetBytes(credJson.Trim()));
+    credential = GoogleCredential.FromStream(stream);
+    Console.WriteLine("✅ Env variable-аас credential уншлаа.");
 }
 else
 {
-    // Локал хөгжүүлэлт — файлаас унших
     var filePath = Path.Combine(
         builder.Environment.ContentRootPath,
         "firebase-service-account.json"
     );
-    Console.WriteLine($"[DEBUG] Файл хайж байна: {filePath}");
-    Console.WriteLine($"[DEBUG] Файл байна уу: {File.Exists(filePath)}");
     credential = GoogleCredential.FromFile(filePath);
     Console.WriteLine("✅ Файлаас credential уншлаа.");
 }
 
-// ── Firebase ProjectId ────────────────────────────────────────
 var projectId =
     Environment.GetEnvironmentVariable("FIREBASE_PROJECT_ID")
     ?? builder.Configuration["Firebase:ProjectId"]
@@ -50,11 +41,9 @@ var projectId =
 
 Console.WriteLine($"✅ ProjectId: {projectId}");
 
-// ── Firebase Admin SDK ────────────────────────────────────────
 if (FirebaseApp.DefaultInstance == null)
     FirebaseApp.Create(new AppOptions { Credential = credential });
 
-// ── Firestore ─────────────────────────────────────────────────
 var firestoreDb = new FirestoreDbBuilder {
     ProjectId  = projectId,
     Credential = credential
@@ -63,13 +52,11 @@ var firestoreDb = new FirestoreDbBuilder {
 builder.Services.AddSingleton(FirebaseApp.DefaultInstance!);
 builder.Services.AddSingleton(firestoreDb);
 
-// ── Сервисүүд ─────────────────────────────────────────────────
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IQuestionService, QuestionService>();
 builder.Services.AddScoped<ILeaderboardService, LeaderboardService>();
 builder.Services.AddScoped<IAdminService, AdminService>();
 
-// ── Cookie Auth ───────────────────────────────────────────────
 builder.Services.AddAuthentication("Cookies")
     .AddCookie("Cookies", options => {
         options.LoginPath      = "/Login";
@@ -80,7 +67,6 @@ builder.Services.AddAuthentication("Cookies")
 builder.Services.AddAuthorization();
 builder.Services.AddRazorPages();
 
-// ── Session ───────────────────────────────────────────────────
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options => {
     options.IdleTimeout        = TimeSpan.FromMinutes(30);
@@ -96,5 +82,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseSession();
 app.MapRazorPages();
+
+Console.WriteLine($"[INFO] Апп эхэллээ: http://0.0.0.0:{port}");
 
 app.Run();
